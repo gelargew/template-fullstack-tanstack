@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Route types are generated, so regenerate before typechecking rather than
+      # trusting whatever routeTree.gen.ts happened to be committed.
+      - run: bun run generate-routes
+      - run: bun run typecheck
+      - run: bun run check
+      - run: bun run test
+
+  e2e:
+    runs-on: ubuntu-latest
+    # A service container, because a GitHub runner has no Postgres of its own.
+    # Locally the app just uses your installed Postgres — see the README.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: e2e
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      E2E_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run generate-routes
+      # Builds, resets the database, boots the production server, then drives
+      # the real RPC/REST transports.
+      - run: bun run test:e2e
+
+  migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d app"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/app
+      BETTER_AUTH_SECRET: ci-secret-not-used-for-anything-real
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run db:migrate
+      - run: bun run db:seed
+      # Drift check: if the committed migrations don't fully describe
+      # src/db/schema, drizzle-kit writes a new one and this fails.
+      - name: Assert no un-migrated schema changes
+        run: |
+          before=$(ls drizzle/*.sql | wc -l)
+          bun run db:generate
+          after=$(ls drizzle/*.sql | wc -l)
+          if [ "$before" != "$after" ]; then
+            echo "::error::Schema changed without a migration. Run 'bun run db:generate' and commit the result."
+            git --no-pager diff --stat
+            exit 1
+          fi

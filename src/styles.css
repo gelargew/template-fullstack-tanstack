@@ -1,0 +1,411 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4 is configured here, in CSS. There is no tailwind.config.ts. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-drift-a: drift-a 22s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 28s ease-in-out infinite alternate;
+  --animate-drift-c: drift-c 34s ease-in-out infinite alternate;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      /* The track renders its children twice; -50% lands on the seam. */
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes drift-a {
+    to {
+      transform: translate3d(12%, -8%, 0) scale(1.25);
+    }
+  }
+  @keyframes drift-b {
+    to {
+      transform: translate3d(-14%, 10%, 0) scale(1.15);
+    }
+  }
+  @keyframes drift-c {
+    to {
+      transform: translate3d(8%, 14%, 0) scale(0.9);
+    }
+  }
+}
+
+:root {
+  /* No webfont: the system UI stack renders instantly and has no network cost.
+     Swap in a <link> or a self-hosted @font-face here if you need brand type. */
+  --font-sans-stack:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono-stack: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Landing-page-only accents. The app's palette stays neutral; colour lives
+     here so marketing pages can be atmospheric without tinting the product. */
+  --aurora-1: oklch(0.72 0.17 264);
+  --aurora-2: oklch(0.78 0.13 205);
+  --aurora-3: oklch(0.8 0.13 322);
+  --aurora-opacity: 0.3;
+  --grid-line: oklch(0.145 0 0 / 6%);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  --aurora-1: oklch(0.55 0.21 264);
+  --aurora-2: oklch(0.58 0.16 205);
+  --aurora-3: oklch(0.55 0.19 322);
+  --aurora-opacity: 0.45;
+  --grid-line: oklch(1 0 0 / 7%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scheme-light dark:scheme-dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-foreground/15;
+  }
+  /* Headings look thin and airy at large sizes without this. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+   ---------------------------------------------------------------------------
+   Scroll reveals are driven by `data-reveal` / `data-visible` attributes set by
+   `useReveal()` (src/components/motion). The hidden state lives in CSS so the
+   animation never runs on the server, and `<noscript>` in __root.tsx reveals
+   everything if JS never arrives.
+
+   Note how the hidden states are nested inside
+   `@media (prefers-reduced-motion: no-preference)`: when motion is unwelcome the
+   rules simply never apply, so nothing has to be undone with `!important`.
+   --------------------------------------------------------------------------- */
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      opacity: 0;
+      translate: 0 1.25rem;
+      filter: blur(6px);
+      transition:
+        opacity 0.7s var(--ease-out-expo),
+        translate 0.7s var(--ease-out-expo),
+        filter 0.7s var(--ease-out-expo);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    [data-reveal][data-visible] {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+
+    .reveal-word {
+      translate: 0 110%;
+      rotate: 3deg;
+      transition:
+        translate 0.85s var(--ease-out-expo),
+        rotate 0.85s var(--ease-out-expo);
+      transition-delay: calc(var(--reveal-delay, 0ms) + var(--reveal-i, 0) * 55ms);
+    }
+    [data-visible] .reveal-word {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+
+  /* Word-by-word mask reveal. The clip has vertical padding pulled back by a
+     negative margin so descenders (g, y, p) aren't sliced off. */
+  .reveal-word-clip {
+    display: inline-block;
+    overflow: hidden;
+    margin-right: 0.26em;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    vertical-align: bottom;
+  }
+  .reveal-word {
+    display: inline-block;
+  }
+
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: var(--aurora-opacity);
+    will-change: transform;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    /* Fades the grid out before it reaches the section edges. */
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 78%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      180deg,
+      var(--foreground) 30%,
+      color-mix(in oklab, var(--foreground) 55%, transparent) 100%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-accent {
+    background-image: linear-gradient(
+      100deg,
+      var(--aurora-1),
+      var(--aurora-3) 45%,
+      var(--aurora-2)
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Cursor-tracked glow. `--mx`/`--my` are written by <Spotlight>; the fallback
+     centres the glow so a touch device still gets a pleasant static gradient. */
+  .spotlight {
+    background: radial-gradient(
+      600px circle at var(--mx, 50%) var(--my, 30%),
+      color-mix(in oklab, var(--aurora-1) 22%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* Border that lights up under the pointer. Used by the feature cards. */
+  .glow-card {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--aurora-1) 60%, transparent),
+      transparent 65%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out-quint);
+    z-index: -1;
+  }
+  .glow-card:hover::before,
+  .glow-card:focus-within::before {
+    opacity: 1;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+  }
+  .marquee-mask:hover .marquee-track,
+  .marquee-track[data-paused] {
+    animation-play-state: paused;
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    translate: -100% 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--foreground) 8%, transparent),
+      transparent
+    );
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Route transitions — a plain cross-fade. Anything more elaborate fights the
+   dashboard's persistent sidebar.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 90ms ease-out both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 260ms var(--ease-out-expo) both fade-in;
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Respect the OS setting.
+
+   The reveal/transition states are already scoped to `no-preference` above, so
+   all that's left is to stop the ambient looping animations. These rules sit
+   outside `@layer`, which is what lets them beat the Tailwind `animate-*`
+   utilities without `!important`.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-blob,
+  .marquee-track,
+  .shimmer::after {
+    animation: none;
+  }
+}
