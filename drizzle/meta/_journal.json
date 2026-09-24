@@ -8,6 +8,13 @@
       "when": 1787193620078,
       "tag": "0000_ambitious_white_tiger",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790238092349,
+      "tag": "0001_friendly_lady_deathstrike",
+      "breakpoints": true
     }
   ]
 }

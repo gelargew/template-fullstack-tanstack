@@ -59,7 +59,7 @@ export function SignInForm({
     <Card>
       <CardHeader>
         <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to continue to your dashboard.</CardDescription>
+        <CardDescription>Sign in to your creative workspace.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Form {...form}>

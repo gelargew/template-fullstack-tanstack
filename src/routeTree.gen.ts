@@ -16,9 +16,11 @@ import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as ApiOpenapiRouteImport } from './routes/api/openapi'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardProductsRouteImport } from './routes/dashboard/products'
+import { Route as DashboardAssetsRouteImport } from './routes/dashboard/assets'
+import { Route as DashboardCreateRouteImport } from './routes/dashboard/create'
 import { Route as DashboardUsersRouteImport } from './routes/dashboard/users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiMediaIdRouteImport } from './routes/api/media/$id'
 import { Route as ApiOrpcSplatRouteImport } from './routes/api/orpc/$'
 import { Route as ApiV1SplatRouteImport } from './routes/api/v1/$'
 
@@ -56,9 +58,14 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
-const DashboardProductsRoute = DashboardProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
+const DashboardAssetsRoute = DashboardAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCreateRoute = DashboardCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardUsersRoute = DashboardUsersRouteImport.update({
@@ -69,6 +76,11 @@ const DashboardUsersRoute = DashboardUsersRouteImport.update({
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMediaIdRoute = ApiMediaIdRouteImport.update({
+  id: '/api/media/$id',
+  path: '/api/media/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiOrpcSplatRoute = ApiOrpcSplatRouteImport.update({
@@ -88,10 +100,12 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/api/openapi': typeof ApiOpenapiRoute
-  '/dashboard/products': typeof DashboardProductsRoute
+  '/dashboard/assets': typeof DashboardAssetsRoute
+  '/dashboard/create': typeof DashboardCreateRoute
   '/dashboard/users': typeof DashboardUsersRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/api/orpc/$': typeof ApiOrpcSplatRoute
   '/api/v1/$': typeof ApiV1SplatRoute
 }
@@ -100,10 +114,12 @@ export interface FileRoutesByTo {
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/api/openapi': typeof ApiOpenapiRoute
-  '/dashboard/products': typeof DashboardProductsRoute
+  '/dashboard/assets': typeof DashboardAssetsRoute
+  '/dashboard/create': typeof DashboardCreateRoute
   '/dashboard/users': typeof DashboardUsersRoute
   '/dashboard': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/api/orpc/$': typeof ApiOrpcSplatRoute
   '/api/v1/$': typeof ApiV1SplatRoute
 }
@@ -115,10 +131,12 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/api/openapi': typeof ApiOpenapiRoute
-  '/dashboard/products': typeof DashboardProductsRoute
+  '/dashboard/assets': typeof DashboardAssetsRoute
+  '/dashboard/create': typeof DashboardCreateRoute
   '/dashboard/users': typeof DashboardUsersRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/media/$id': typeof ApiMediaIdRoute
   '/api/orpc/$': typeof ApiOrpcSplatRoute
   '/api/v1/$': typeof ApiV1SplatRoute
 }
@@ -130,10 +148,12 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/api/openapi'
-    | '/dashboard/products'
+    | '/dashboard/assets'
+    | '/dashboard/create'
     | '/dashboard/users'
     | '/dashboard/'
     | '/api/auth/$'
+    | '/api/media/$id'
     | '/api/orpc/$'
     | '/api/v1/$'
   fileRoutesByTo: FileRoutesByTo
@@ -142,10 +162,12 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/api/openapi'
-    | '/dashboard/products'
+    | '/dashboard/assets'
+    | '/dashboard/create'
     | '/dashboard/users'
     | '/dashboard'
     | '/api/auth/$'
+    | '/api/media/$id'
     | '/api/orpc/$'
     | '/api/v1/$'
   id:
@@ -156,10 +178,12 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/api/openapi'
-    | '/dashboard/products'
+    | '/dashboard/assets'
+    | '/dashboard/create'
     | '/dashboard/users'
     | '/dashboard/'
     | '/api/auth/$'
+    | '/api/media/$id'
     | '/api/orpc/$'
     | '/api/v1/$'
   fileRoutesById: FileRoutesById
@@ -170,6 +194,7 @@ export interface RootRouteChildren {
   DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   ApiOpenapiRoute: typeof ApiOpenapiRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiMediaIdRoute: typeof ApiMediaIdRoute
   ApiOrpcSplatRoute: typeof ApiOrpcSplatRoute
   ApiV1SplatRoute: typeof ApiV1SplatRoute
 }
@@ -225,11 +250,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
-    '/dashboard/products': {
-      id: '/dashboard/products'
-      path: '/products'
-      fullPath: '/dashboard/products'
-      preLoaderRoute: typeof DashboardProductsRouteImport
+    '/dashboard/assets': {
+      id: '/dashboard/assets'
+      path: '/assets'
+      fullPath: '/dashboard/assets'
+      preLoaderRoute: typeof DashboardAssetsRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/create': {
+      id: '/dashboard/create'
+      path: '/create'
+      fullPath: '/dashboard/create'
+      preLoaderRoute: typeof DashboardCreateRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/users': {
@@ -244,6 +276,13 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/media/$id': {
+      id: '/api/media/$id'
+      path: '/api/media/$id'
+      fullPath: '/api/media/$id'
+      preLoaderRoute: typeof ApiMediaIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/orpc/$': {
@@ -278,13 +317,15 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 )
 
 interface DashboardRouteRouteChildren {
-  DashboardProductsRoute: typeof DashboardProductsRoute
+  DashboardAssetsRoute: typeof DashboardAssetsRoute
+  DashboardCreateRoute: typeof DashboardCreateRoute
   DashboardUsersRoute: typeof DashboardUsersRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
-  DashboardProductsRoute: DashboardProductsRoute,
+  DashboardAssetsRoute: DashboardAssetsRoute,
+  DashboardCreateRoute: DashboardCreateRoute,
   DashboardUsersRoute: DashboardUsersRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
@@ -299,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRouteRoute: DashboardRouteRouteWithChildren,
   ApiOpenapiRoute: ApiOpenapiRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiMediaIdRoute: ApiMediaIdRoute,
   ApiOrpcSplatRoute: ApiOrpcSplatRoute,
   ApiV1SplatRoute: ApiV1SplatRoute,
 }

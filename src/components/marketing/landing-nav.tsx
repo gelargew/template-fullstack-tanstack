@@ -46,7 +46,9 @@ export function LandingNav({ session }: { session: AppSession }) {
           <ThemeToggle />
           {session ? (
             <Button asChild size="sm">
-              <Link to="/dashboard">Dashboard</Link>
+              <Link to="/dashboard" search={{ q: '', page: 1 }}>
+                Dashboard
+              </Link>
             </Button>
           ) : (
             <>

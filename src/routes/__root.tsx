@@ -37,7 +37,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { title: clientEnv.VITE_APP_NAME },
       {
         name: 'description',
-        content: 'A TanStack Start baseline: auth, Postgres, oRPC and a dashboard.',
+        content:
+          'Bring your ideas to life with BCA Creative Studio. Create, refine, and export beautifully consistent visuals in every size.',
       },
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
@@ -77,13 +78,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           {children}
           <Toaster />
         </ThemeProvider>
-        <TanStackDevtools
-          config={{ position: 'bottom-right' }}
-          plugins={[
-            { name: 'TanStack Router', render: <TanStackRouterDevtoolsPanel /> },
-            { name: 'TanStack Query', render: <ReactQueryDevtoolsPanel /> },
-          ]}
-        />
+        {import.meta.env.DEV ? (
+          <TanStackDevtools
+            config={{ position: 'bottom-right' }}
+            plugins={[
+              { name: 'TanStack Router', render: <TanStackRouterDevtoolsPanel /> },
+              { name: 'TanStack Query', render: <ReactQueryDevtoolsPanel /> },
+            ]}
+          />
+        ) : null}
         <Scripts />
       </body>
     </html>

@@ -1,4 +1,4 @@
-import { LayoutDashboardIcon, type LucideIcon, PackageIcon, UsersIcon } from 'lucide-react'
+import { FolderOpen, Images, type LucideIcon, UsersIcon } from 'lucide-react'
 import type { FileRouteTypes } from '@/routeTree.gen'
 
 export type NavItem = {
@@ -12,7 +12,7 @@ export type NavItem = {
 
 /** The single list of dashboard nav entries. Add a page, add a line here. */
 export const NAV_ITEMS: Array<NavItem> = [
-  { title: 'Overview', to: '/dashboard', icon: LayoutDashboardIcon },
-  { title: 'Products', to: '/dashboard/products', icon: PackageIcon },
+  { title: 'Projects', to: '/dashboard', icon: FolderOpen },
+  { title: 'Assets', to: '/dashboard/assets', icon: Images },
   { title: 'Users', to: '/dashboard/users', icon: UsersIcon, requiresRole: 'admin' },
 ]

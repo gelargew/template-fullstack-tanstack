@@ -11,7 +11,7 @@ import { z } from 'zod'
 export const clientEnv = createEnv({
   clientPrefix: 'VITE_',
   client: {
-    VITE_APP_NAME: z.string().default('Template'),
+    VITE_APP_NAME: z.string().default('BCA Creative Studio'),
   },
   runtimeEnv: import.meta.env,
   emptyStringAsUndefined: true,

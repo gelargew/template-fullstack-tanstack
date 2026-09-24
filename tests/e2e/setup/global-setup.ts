@@ -19,7 +19,7 @@ import { Pool } from 'pg'
 const PORT = Number(process.env.E2E_PORT ?? 3210)
 export const BASE_URL = `http://localhost:${PORT}`
 export const DATABASE_URL =
-  process.env.E2E_DATABASE_URL ?? 'postgresql://localhost:5432/template_new_e2e'
+  process.env.E2E_DATABASE_URL ?? 'postgresql://localhost:5432/bca_creative_studio_e2e'
 
 let server: ChildProcess | undefined
 
@@ -49,7 +49,16 @@ async function resetAndMigrate() {
       `select tablename from pg_tables where schemaname = 'public'`,
     )
     const tables = rows.map((row) => row.tablename).sort()
-    const expected = ['account', 'product', 'session', 'user', 'verification']
+    const expected = [
+      'account',
+      'creative_project',
+      'creative_asset',
+      'creative_version',
+      'creative_job',
+      'session',
+      'user',
+      'verification',
+    ]
     for (const table of expected) {
       if (!tables.includes(table)) {
         throw new Error(
@@ -106,6 +115,11 @@ export async function setup() {
     // A whole suite hammers /api/auth from one address and would otherwise trip
     // better-auth's per-IP limiter. See AUTH_RATE_LIMIT in .env.example.
     AUTH_RATE_LIMIT: 'off',
+    OPENAI_API_KEY: '',
+    GCS_BUCKET: '',
+    GCS_PROJECT_ID: '',
+    GCS_CREDENTIALS_JSON: '',
+    GCS_CREDENTIALS_BASE64: '',
   }
 
   server = spawn('node', ['.output/server/index.mjs'], {

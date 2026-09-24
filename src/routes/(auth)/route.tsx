@@ -1,9 +1,9 @@
 import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
-import { ArrowLeftIcon, BoxIcon } from 'lucide-react'
+import { ArrowLeftIcon } from 'lucide-react'
 import { z } from 'zod'
 import { Aurora } from '@/components/marketing/aurora'
 import { Reveal } from '@/components/motion/reveal'
-import { ThemeToggle } from '@/components/theme/theme-toggle'
+
 import { DEFAULT_AUTH_REDIRECT } from '@/features/auth/schema'
 import { clientEnv } from '@/lib/env.public'
 
@@ -32,7 +32,7 @@ export const Route = createFileRoute('/(auth)')({
     if (!context.session) return
     throw search.redirect
       ? redirect({ href: search.redirect })
-      : redirect({ to: DEFAULT_AUTH_REDIRECT })
+      : redirect({ to: DEFAULT_AUTH_REDIRECT, search: { q: '', page: 1 } })
   },
   component: AuthLayout,
 })
@@ -50,7 +50,6 @@ function AuthLayout() {
           <ArrowLeftIcon className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
           Back
         </Link>
-        <ThemeToggle />
       </div>
 
       <main
@@ -60,7 +59,7 @@ function AuthLayout() {
         <Reveal>
           <Link to="/" className="flex items-center gap-2.5 font-semibold">
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BoxIcon className="size-4.5" />
+              <img src="/brand/bca-white.svg" alt="" className="w-8" />
             </span>
             {clientEnv.VITE_APP_NAME}
           </Link>

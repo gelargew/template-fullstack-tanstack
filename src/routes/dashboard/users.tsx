@@ -19,7 +19,8 @@ export const Route = createFileRoute('/dashboard/users')({
   // is protected regardless of what the client does. This just turns a failed
   // request into a redirect.
   beforeLoad: ({ context }) => {
-    if (context.session.user.role !== 'admin') throw redirect({ to: '/dashboard' })
+    if (context.session.user.role !== 'admin')
+      throw redirect({ to: '/dashboard', search: { q: '', page: 1 } })
   },
   validateSearch: userSearchSchema,
   loaderDeps: ({ search }) => search,
@@ -50,10 +51,7 @@ function UsersPage() {
 
   return (
     <>
-      <PageHeader
-        title="Users"
-        description="Admin only. The same table and search pattern as products, over the better-auth user table."
-      />
+      <PageHeader title="Users" description="Manage workspace accounts and access." />
 
       <div className="space-y-4">
         <DataTableToolbar

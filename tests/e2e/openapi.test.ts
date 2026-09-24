@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createDb, createSession, type Session, uniqueEmail, uniqueSku } from './setup/client'
+import { defaultSettings } from '@/db/schema/studio'
+import { createDb, createSession, type Session, uniqueEmail } from './setup/client'
 import { BASE_URL } from './setup/global-setup'
 
 /**
@@ -40,7 +41,20 @@ describe('/api/openapi', () => {
   it('documents every procedure exactly once', async () => {
     const spec = await getSpec()
     expect(Object.keys(spec.paths).sort()).toEqual(
-      ['/products', '/products/{id}', '/users', '/users/{id}'].sort(),
+      [
+        '/studio/capabilities',
+        '/studio/projects',
+        '/studio/projects/{id}',
+        '/studio/projects/{id}/versions',
+        '/studio/projects/{id}/restore',
+        '/studio/projects/{id}/duplicate',
+        '/studio/projects/{id}/generate',
+        '/studio/projects/{id}/export',
+        '/studio/assets',
+        '/studio/assets/{id}',
+        '/users',
+        '/users/{id}',
+      ].sort(),
     )
   })
 
@@ -73,41 +87,30 @@ describe('/api/openapi', () => {
 
 describe('/api/v1 REST transport', () => {
   it('rejects anonymous reads', async () => {
-    const response = await fetch(`${BASE_URL}/api/v1/products`)
+    const response = await fetch(`${BASE_URL}/api/v1/studio/projects`)
     expect(response.status).toBe(401)
   })
 
-  it('round-trips a product over REST', async () => {
-    const sku = uniqueSku('rest')
-
-    const created = await user.fetch(`${BASE_URL}/api/v1/products`, {
+  it('round-trips a project over REST', async () => {
+    const created = await user.fetch(`${BASE_URL}/api/v1/studio/projects`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        name: 'REST product',
-        description: null,
-        price: '5.50',
-        sku,
-        active: true,
+        name: 'REST project',
+        brief: 'A blue visual',
+        settings: defaultSettings,
       }),
     })
     expect(created.status).toBe(200)
-    const product = (await created.json()) as { id: string; price: string }
-    expect(product.price).toBe('5.50')
-
-    const listed = await user.fetch(`${BASE_URL}/api/v1/products?q=${sku}`)
-    const page = (await listed.json()) as { data: Array<{ sku: string }>; pagination: unknown }
-    expect(page.data.map((row) => row.sku)).toContain(sku)
-    expect(page.pagination).toBeTruthy()
-
-    const removed = await user.fetch(`${BASE_URL}/api/v1/products/${product.id}`, {
+    const project = (await created.json()) as { id: string }
+    const removed = await user.fetch(`${BASE_URL}/api/v1/studio/projects/${project.id}`, {
       method: 'DELETE',
     })
     expect(removed.status).toBe(200)
   })
 
   it('returns 400 with a validation message for bad input', async () => {
-    const response = await user.fetch(`${BASE_URL}/api/v1/products`, {
+    const response = await user.fetch(`${BASE_URL}/api/v1/studio/projects`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: '', description: null, price: 'free', sku: '', active: true }),

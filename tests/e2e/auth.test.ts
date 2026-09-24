@@ -78,11 +78,11 @@ describe('sign-out', () => {
     const session = createSession()
     await session.signUp({ name: 'Out', email: uniqueEmail('signout'), password: 'password1234' })
 
-    expect((await session.visit('/dashboard')).status).toBe(200)
+    expect((await session.visit('/dashboard?q=&page=1')).status).toBe(200)
 
     expect((await session.signOut()).status).toBe(200)
 
-    const after = await session.visit('/dashboard')
+    const after = await session.visit('/dashboard?q=&page=1')
     expect(after.status).toBe(307)
     expect(after.headers.get('location')).toContain('/sign-in')
   })
@@ -107,7 +107,7 @@ describe('CSRF', () => {
     expect(response.status).toBe(403)
     expect(response.body).toContain('INVALID_ORIGIN')
     // And the victim's session is untouched.
-    expect((await session.visit('/dashboard')).status).toBe(200)
+    expect((await session.visit('/dashboard?q=&page=1')).status).toBe(200)
   })
 
   it('refuses a state-changing request with no Origin at all', async () => {

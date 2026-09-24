@@ -57,7 +57,7 @@ describe('authorization', () => {
     expect(chain.at(-1)).toContain('/dashboard')
     const html = await response.text()
     // Landed on the overview, not the users table.
-    expect(html).toContain('This overview is intentionally plain')
+    expect(html).toContain('Your next great idea')
   })
 })
 

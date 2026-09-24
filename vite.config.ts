@@ -13,6 +13,13 @@ dotenv.config({ path: ['.env.local', '.env'], quiet: true })
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // Native Node addons must stay out of Vite's JavaScript dependency scanner.
+  // Load them through Node on the server, in both development and production.
+  optimizeDeps: { exclude: ['@resvg/resvg-js', 'sharp'] },
+  ssr: {
+    external: ['@resvg/resvg-js', 'sharp'],
+    optimizeDeps: { exclude: ['@resvg/resvg-js', 'sharp'] },
+  },
   plugins: [
     devtools(),
     nitro(),

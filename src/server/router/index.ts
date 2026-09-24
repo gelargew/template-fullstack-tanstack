@@ -1,5 +1,5 @@
 import type { RouterClient } from '@orpc/server'
-import { productRouter } from './product'
+import { studioRouter } from './studio'
 import { userRouter } from './user'
 
 /**
@@ -9,7 +9,7 @@ import { userRouter } from './user'
  * and `/api/openapi` serves the generated spec for both.
  */
 export const router = {
-  product: productRouter,
+  studio: studioRouter,
   user: userRouter,
 }
 
