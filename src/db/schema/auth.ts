@@ -7,9 +7,8 @@ import { z } from 'zod'
  * better-auth core tables, matching what better-auth 1.7 expects at runtime.
  *
  * If you add a plugin that needs its own tables, regenerate with
- * `bunx @better-auth/cli generate` — but check the output against the installed
- * better-auth version: the CLI can lag the runtime (it currently omits
- * `account.issuer`, which the runtime requires).
+ * `bunx auth@latest generate` and check the output against the installed
+ * better-auth version.
  *
  * All instants are `timestamptz`. With a tz-naive `timestamp`, Postgres `now()`
  * writes local wall-clock while drizzle's `$onUpdate(() => new Date())` sends
@@ -62,9 +61,6 @@ export const account = pgTable(
   'account',
   {
     id: text('id').primaryKey(),
-    // Required by better-auth 1.7: identifies the credential's issuer
-    // ('credential' for email/password, the provider's issuer URL for OAuth).
-    issuer: text('issuer').notNull(),
     accountId: text('account_id').notNull(),
     providerId: text('provider_id').notNull(),
     userId: text('user_id')
@@ -84,7 +80,11 @@ export const account = pgTable(
       .notNull(),
   },
   (table) => [
-    unique('account_issuer_account_id_unique').on(table.issuer, table.accountId),
+    // better-auth >= 1.7.3 identifies an account by (providerId, accountId) and
+    // rejects a lookup that matches more than one row, so the database refuses
+    // the duplicate instead. (1.7.0–1.7.2 keyed on a required `issuer` column,
+    // which migration 0001 drops.)
+    unique('account_provider_id_account_id_unique').on(table.providerId, table.accountId),
     index('account_user_id_idx').on(table.userId),
   ],
 )
